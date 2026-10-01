@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { EntryTypeBadge, NeedsVerificationBadge, TravelAdvisoryBadge } from "@/components/Badge";
+import { type Exemption, ExemptionNotice } from "@/components/ExemptionNotice";
 import type { EntryType } from "@/generated/prisma/enums";
 import styles from "./CountryCard.module.css";
 
@@ -14,7 +15,7 @@ export type CountryCardData = {
   entryType: EntryType | null;
   stay: string | null;
   /** إعفاء مؤقت داخل مدة التنبيه أو منتهٍ (docs/spec.md القسم 4.2)، وإلا null */
-  exemption: { expired: boolean; /** YYYY-MM-DD */ validUntil: string } | null;
+  exemption: Exemption | null;
   travelAdvisory: boolean;
   needsVerification: boolean;
   sourceName: string;
@@ -44,18 +45,7 @@ export function CountryCard({ country }: { country: CountryCardData }) {
         {country.needsVerification && <NeedsVerificationBadge />}
       </div>
 
-      {country.exemption && (
-        <p className={styles.exemption}>
-          {t.rich(exemptionMessage(country), {
-            date: country.exemption.validUntil,
-            data: (chunks) => (
-              <span dir="ltr" className={styles.data}>
-                {chunks}
-              </span>
-            ),
-          })}
-        </p>
-      )}
+      {country.exemption && <ExemptionNotice exemption={country.exemption} entryType={country.entryType} />}
 
       {country.stay && <p>{t("stay", { stay: country.stay })}</p>}
 
@@ -83,9 +73,4 @@ export function CountryCard({ country }: { country: CountryCardData }) {
       </div>
     </article>
   );
-}
-
-function exemptionMessage({ entryType, exemption }: CountryCardData) {
-  if (!exemption?.expired) return "exemptionEnds";
-  return entryType ? "exemptionEnded" : "exemptionEndedUnknown";
 }

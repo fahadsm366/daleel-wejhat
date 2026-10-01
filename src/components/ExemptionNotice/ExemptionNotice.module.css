@@ -1,0 +1,8 @@
+.notice {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.data {
+  font-family: var(--font-mono);
+}

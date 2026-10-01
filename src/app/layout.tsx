@@ -9,12 +9,13 @@ import "./globals.css";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SITE_URL } from "@/lib/site";
 import { fontVariables } from "./fonts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("site");
   return {
-    metadataBase: new URL("https://daleelwejhat.com"),
+    metadataBase: new URL(SITE_URL),
     title: { default: t("name"), template: `%s | ${t("name")}` },
     description: t("description"),
   };

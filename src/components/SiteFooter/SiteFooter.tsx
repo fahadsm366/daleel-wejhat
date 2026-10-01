@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { Logo } from "@/components/Logo";
 import styles from "./SiteFooter.module.css";
 
-// إخلاء المسؤولية هنا يظهر في كل صفحة، ويُضاف إليه إخلاء خاص في صفحة الدولة (المهمة 6).
+// إخلاء المسؤولية هنا يظهر في كل صفحة، ويُضاف إليه إخلاء خاص في قسم المصادر بصفحة الدولة.
 export function SiteFooter() {
   const tSite = useTranslations("site");
   const t = useTranslations("footer");
