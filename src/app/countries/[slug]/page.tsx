@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { EntryTypeBadge, NeedsVerificationBadge, TravelAdvisoryBadge } from "@/components/Badge";
 import { ComingSoon } from "@/components/ComingSoon";
 import { ExemptionNotice } from "@/components/ExemptionNotice";
+import { OfficialSourceLine } from "@/components/OfficialSourceLine";
 import { getCountryDetail, getCountryPages, getRegionCountries } from "@/lib/countries";
 import {
   countryFaq,
@@ -17,6 +18,7 @@ import {
 } from "@/lib/country-page";
 import { passportRule } from "@/lib/entry-groups";
 import { todayInRiyadh } from "@/lib/entry-validity";
+import { passportRuleSource } from "@/lib/official-rules";
 import { countryPath } from "@/lib/site";
 import styles from "./page.module.css";
 
@@ -76,6 +78,7 @@ export default async function CountryPage({ params }: PageProps<"/countries/[slu
     </span>
   );
   const strong = (chunks: ReactNode) => <strong>{chunks}</strong>;
+  const passport = passportRule(country.entryType, country.arabCountry);
   const hasConditions = Boolean(country.notes || country.fees || country.vaccination || country.schengen);
 
   return (
@@ -128,8 +131,12 @@ export default async function CountryPage({ params }: PageProps<"/countries/[slu
           <Fact label={t("factStay")}>
             {country.stay ?? (country.exemption?.expired ? t("entryPending") : t("stayUnknown"))}
           </Fact>
-          <Fact label={t("factPassport")}>
-            {t(`passport.${passportRule(country.entryType, country.arabCountry)}`)}
+          {/* قاعدة عامة بمصدرها الرسمي، لا بمصدر بيانات الدولة. */}
+          <Fact
+            label={t("factPassport")}
+            source={<OfficialSourceLine source={passportRuleSource(passport)} className={styles.factSource} />}
+          >
+            {t(`passport.${passport}`)}
           </Fact>
           <Fact label={t("insurance")}>{tInsurance(country.insurance)}</Fact>
         </dl>
@@ -231,11 +238,12 @@ export default async function CountryPage({ params }: PageProps<"/countries/[slu
   );
 }
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
+function Fact({ label, source, children }: { label: string; source?: ReactNode; children: ReactNode }) {
   return (
     <div className={styles.fact}>
       <dt className={styles.factLabel}>{label}</dt>
       <dd className={styles.factValue}>{children}</dd>
+      {source && <dd className={styles.factSourceWrap}>{source}</dd>}
     </div>
   );
 }

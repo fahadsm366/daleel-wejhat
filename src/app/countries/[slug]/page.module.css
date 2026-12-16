@@ -147,6 +147,18 @@
   font-weight: 700;
 }
 
+.factSourceWrap {
+  margin: 0;
+  padding-block-start: var(--space-2);
+  margin-block-start: 4px;
+  border-block-start: 1px solid var(--line);
+}
+
+.factSource {
+  font-size: 12px;
+  line-height: 20px;
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;

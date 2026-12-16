@@ -5,9 +5,11 @@ import { ComingSoon } from "@/components/ComingSoon";
 import { CountryCard } from "@/components/CountryCard";
 import { CountryExplorer } from "@/components/CountryExplorer";
 import { HeroSearch } from "@/components/HeroSearch";
+import { OfficialSourceLine } from "@/components/OfficialSourceLine";
 import { getCountryList } from "@/lib/countries";
 import { featuredCountries } from "@/lib/country-search";
 import { countEntryGroups, latestVerifiedAt } from "@/lib/entry-groups";
+import { OFFICIAL_SOURCES, type OfficialRule } from "@/lib/official-rules";
 import { countryPath } from "@/lib/site";
 import styles from "./page.module.css";
 
@@ -19,9 +21,15 @@ export const revalidate = 3600;
 const STAMPS = ["stampBrand", "stampAccent", "stampSun"] as const;
 const POPULAR_COUNT = 5;
 
+/** بنود «قبل أن تغادر المملكة» ومصدر كل بند (docs/spec.md القسم 5). */
+const BEFORE_LEAVE: readonly { key: "passport" | "gcc" | "activation"; source: OfficialRule }[] = [
+  { key: "passport", source: "passportValidity" },
+  { key: "gcc", source: "gccTravel" },
+  { key: "activation", source: "gccTravel" },
+];
+
 export default async function HomePage() {
   const t = await getTranslations("home");
-  const tEntry = await getTranslations("entryType");
   const format = await getFormatter();
   const countries = await getCountryList();
   const featured = featuredCountries(countries);
@@ -98,9 +106,8 @@ export default async function HomePage() {
             {featured.slice(0, STAMPS.length).map((c, i) => (
               <div key={c.slug} className={`${styles.stamp} ${styles[STAMPS[i]!]}`}>
                 <span className={styles.stampName}>{c.nameAr}</span>
-                <span className={styles.stampText}>
-                  {[c.entryType && tEntry(c.entryType), c.stay].filter(Boolean).join(" · ")}
-                </span>
+                {/* الختم زينة: لا يحمل حالة الدخول، فألوانه لا تُقرأ كلون حالة. */}
+                {c.stay && <span className={styles.stampText}>{c.stay}</span>}
               </div>
             ))}
             <span className={styles.sunDot} />
@@ -156,12 +163,15 @@ export default async function HomePage() {
               </p>
             </div>
             <ul className={styles.checks}>
-              {(["passport", "gcc", "absher"] as const).map((key) => (
+              {BEFORE_LEAVE.map(({ key, source }) => (
                 <li key={key} className={styles.check}>
                   <svg className={styles.checkIcon} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                     <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  {t(`beforeLeaveItems.${key}`)}
+                  <div className={styles.checkBody}>
+                    <p>{t(`beforeLeaveItems.${key}`)}</p>
+                    <OfficialSourceLine source={OFFICIAL_SOURCES[source]} />
+                  </div>
                 </li>
               ))}
             </ul>

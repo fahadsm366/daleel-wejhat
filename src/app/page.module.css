@@ -263,18 +263,13 @@
   background: var(--count-bg);
 }
 
-.count_visaFree {
+/* ألوان الحالة نفسها في الشارات (src/lib/entry-tone.ts). sun و brand للزينة فقط. */
+.count_visaFree,
+.count_gcc {
   --count-bg: var(--entry-free-bg);
   --count-ink: var(--entry-free);
 }
-.count_gcc {
-  --count-bg: var(--brand-tint);
-  --count-ink: var(--brand);
-}
-.count_onArrival {
-  --count-bg: var(--sun-tint);
-  --count-ink: var(--sun-ink);
-}
+.count_onArrival,
 .count_electronic {
   --count-bg: var(--entry-eta-bg);
   --count-ink: var(--entry-eta);
@@ -398,6 +393,12 @@
   background: var(--surface-200);
 }
 
+.checkBody {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
 .checkIcon {
   flex-shrink: 0;
   width: 18px;
@@ -447,14 +448,15 @@
     padding-block-end: var(--space-6);
   }
 
-  /* 2×2 كما في تصميم الجوال: بطاقة الخليج (5 دول معروفة) تُخفى لتبقى الشبكة متوازنة. */
+  /* 2×2، وبطاقة الخليج تحتها بعرض كامل. */
   .counts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
   .count_gcc {
-    display: none;
+    order: 1;
+    grid-column: 1 / -1;
   }
 
   .countCard {

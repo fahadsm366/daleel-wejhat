@@ -1,0 +1,23 @@
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+/* هدف لمس 44px دون تغيير ارتفاع السطر. */
+.link {
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+  color: var(--brand);
+}
+
+.data {
+  font-family: var(--font-mono);
+}
