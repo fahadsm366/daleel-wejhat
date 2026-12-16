@@ -22,7 +22,8 @@
   outline-offset: 3px;
 }
 
-/* ───── الرأس الملوّن (زينة) ───── */
+/* ───── الرأس الملوّن (زينة) ─────
+   لونان فقط لا يشبهان ألوان الحالات (entry-*) ولا المرجاني القريب من الأحمر. */
 
 .head {
   display: flex;
@@ -40,17 +41,9 @@
   --tint-bg: var(--brand-tint);
   --tint-ink: var(--brand);
 }
-.tintAccent {
-  --tint-bg: var(--accent-tint);
-  --tint-ink: var(--accent-ink);
-}
 .tintSun {
   --tint-bg: var(--sun-tint);
   --tint-ink: var(--sun-ink);
-}
-.tintSky {
-  --tint-bg: var(--entry-eta-bg);
-  --tint-ink: var(--entry-eta);
 }
 
 .name {

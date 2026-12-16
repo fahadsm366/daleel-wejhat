@@ -23,8 +23,11 @@ export type CountryCardData = {
   verifiedAt: string;
 };
 
-/** ألوان رأس البطاقة للزينة فقط، ولا تحمل معنى؛ حالة الدخول في الشارة بكلمتها. */
-const TINTS = ["tintBrand", "tintAccent", "tintSun", "tintSky"] as const;
+/**
+ * ألوان رأس البطاقة للزينة فقط، ولا تحمل معنى؛ حالة الدخول في الشارة بكلمتها.
+ * لونان لا يشبهان ألوان الحالات، وأي ترتيب يُمرَّر يتناوب عليهما.
+ */
+const TINTS = ["tintBrand", "tintSun"] as const;
 
 /** لون ثابت لكل دولة في كل الصفحات، ما لم يُمرَّر ترتيب صريح. */
 function tintIndex(slug: string): number {
