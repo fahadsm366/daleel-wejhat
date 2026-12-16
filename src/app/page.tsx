@@ -48,84 +48,88 @@ export default async function HomePage() {
 
   return (
     <main id="main">
-      <section className={styles.hero}>
-        <div className={`container ${styles.heroInner}`}>
-          <div className={styles.heroText}>
-            {latest && (
-              <p className={styles.dataBadge}>
-                <span className={styles.dataDot} aria-hidden="true" />
-                {t("dataBadge", {
-                  count: countries.length,
-                  date: format.dateTime(new Date(`${latest}T00:00:00Z`), {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "UTC",
-                    numberingSystem: "latn",
-                  }),
-                })}
-              </p>
-            )}
-            <h1 className={styles.title}>
-              {t.rich("heroTitle", { accent: (chunks) => <span className={styles.titleAccent}>{chunks}</span> })}
-            </h1>
-            <p className={styles.intro}>{t("heroIntro")}</p>
+      {/* الشاشة الأولى: خريطة العالم الناعمة خلفها زينة فقط، منفصلة عن الخريطة التفاعلية أدناه. */}
+      <div className={styles.firstScreen}>
+        <div className={styles.heroMap} aria-hidden="true" />
+        <section className={styles.hero}>
+          <div className={`container ${styles.heroInner}`}>
+            <div className={styles.heroText}>
+              {latest && (
+                <p className={styles.dataBadge}>
+                  <span className={styles.dataDot} aria-hidden="true" />
+                  {t("dataBadge", {
+                    count: countries.length,
+                    date: format.dateTime(new Date(`${latest}T00:00:00Z`), {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "UTC",
+                      numberingSystem: "latn",
+                    }),
+                  })}
+                </p>
+              )}
+              <h1 className={styles.title}>
+                {t.rich("heroTitle", { accent: (chunks) => <span className={styles.titleAccent}>{chunks}</span> })}
+              </h1>
+              <p className={styles.intro}>{t("heroIntro")}</p>
 
-            {/* المقيم غير منفّذ بعد: الخيار ظاهر ومعطّل مع وسم «قريباً». */}
-            <div role="group" aria-label={t("audienceLabel")} className={styles.audience}>
-              <button type="button" className={`${styles.audienceOption} ${styles.audienceActive}`} aria-pressed="true">
-                {t("citizen")}
-              </button>
-              <button type="button" className={styles.audienceOption} disabled>
-                {t("resident")}
-                <ComingSoon />
-              </button>
+              {/* المقيم غير منفّذ بعد: الخيار ظاهر ومعطّل مع وسم «قريباً». */}
+              <div role="group" aria-label={t("audienceLabel")} className={styles.audience}>
+                <button type="button" className={`${styles.audienceOption} ${styles.audienceActive}`} aria-pressed="true">
+                  {t("citizen")}
+                </button>
+                <button type="button" className={styles.audienceOption} disabled>
+                  {t("resident")}
+                  <ComingSoon />
+                </button>
+              </div>
+
+              <HeroSearch countries={searchList} />
+
+              {featured.length > 0 && (
+                <div className={styles.popular}>
+                  <span className={styles.popularLabel}>{t("popular")}</span>
+                  <ul className={styles.chips}>
+                    {featured.slice(0, POPULAR_COUNT).map((c) => (
+                      <li key={c.slug}>
+                        <Link href={countryPath(c.slug)} className={styles.chip}>
+                          {c.nameAr}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
-            <HeroSearch countries={searchList} />
-
-            {featured.length > 0 && (
-              <div className={styles.popular}>
-                <span className={styles.popularLabel}>{t("popular")}</span>
-                <ul className={styles.chips}>
-                  {featured.slice(0, POPULAR_COUNT).map((c) => (
-                    <li key={c.slug}>
-                      <Link href={countryPath(c.slug)} className={styles.chip}>
-                        {c.nameAr}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <div className={styles.stamps} aria-hidden="true">
+              <svg className={styles.route} viewBox="0 0 440 440" focusable="false">
+                <path d="M60 380 C 90 160, 260 90, 380 120" />
+              </svg>
+              {featured.slice(0, STAMPS.length).map((c, i) => (
+                <div key={c.slug} className={`${styles.stamp} ${styles[STAMPS[i]!]}`}>
+                  <span className={styles.stampName}>{c.nameAr}</span>
+                  {/* الختم زينة: لا يحمل حالة الدخول، فألوانه لا تُقرأ كلون حالة. */}
+                  {c.stay && <span className={styles.stampText}>{c.stay}</span>}
+                </div>
+              ))}
+              <span className={styles.sunDot} />
+            </div>
           </div>
+        </section>
 
-          <div className={styles.stamps} aria-hidden="true">
-            <svg className={styles.route} viewBox="0 0 440 440" focusable="false">
-              <path d="M60 380 C 90 160, 260 90, 380 120" />
-            </svg>
-            {featured.slice(0, STAMPS.length).map((c, i) => (
-              <div key={c.slug} className={`${styles.stamp} ${styles[STAMPS[i]!]}`}>
-                <span className={styles.stampName}>{c.nameAr}</span>
-                {/* الختم زينة: لا يحمل حالة الدخول، فألوانه لا تُقرأ كلون حالة. */}
-                {c.stay && <span className={styles.stampText}>{c.stay}</span>}
-              </div>
+        <section aria-label={t("countsLabel")} className={styles.countsSection}>
+          <ul className={`container ${styles.counts}`}>
+            {groups.map(({ group, count }) => (
+              <li key={group} className={`${styles.countCard} ${styles[`count_${group}`]}`}>
+                <span className={styles.countNumber}>{count}</span>
+                <span className={styles.countLabel}>{t(`groups.${group}`)}</span>
+              </li>
             ))}
-            <span className={styles.sunDot} />
-          </div>
-        </div>
-      </section>
-
-      <section aria-label={t("countsLabel")} className={styles.countsSection}>
-        <ul className={`container ${styles.counts}`}>
-          {groups.map(({ group, count }) => (
-            <li key={group} className={`${styles.countCard} ${styles[`count_${group}`]}`}>
-              <span className={styles.countNumber}>{count}</span>
-              <span className={styles.countLabel}>{t(`groups.${group}`)}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+          </ul>
+        </section>
+      </div>
 
       <WorldMap countries={countries} />
 

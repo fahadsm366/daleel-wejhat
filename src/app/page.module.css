@@ -1,3 +1,29 @@
+/* ───── خريطة الخلفية في الشاشة الأولى (زينة) ───── */
+
+/* من تحت الترويسة إلى نهاية بطاقات الأعداد. */
+.firstScreen {
+  position: relative;
+  isolation: isolate;
+}
+
+/* حدود الدول فقط بلون --ink شفافاً وضبابياً قليلاً. الملف قناع، فاللون من tokens.css ويتبع الوضع الداكن.
+   يُبنى بـ npx tsx scripts/build-world-map.ts --background. */
+.heroMap {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ink);
+  opacity: 0.2;
+  filter: blur(0.8px);
+  mask: url("/hero-world-map.svg") 50% 55% / contain no-repeat;
+  pointer-events: none;
+}
+
+/* الخط الفاتح على الخلفية الداكنة يبدو أقوى بالشفافية نفسها، فيُخفَّف ليبقى بالنعومة نفسها. */
+:global(:root[data-theme="dark"]) .heroMap {
+  opacity: 0.14;
+}
+
 /* ───── البطل ───── */
 
 .hero {
@@ -62,6 +88,11 @@
   color: var(--muted);
   font-size: 19px;
   line-height: 1.75;
+  /* هالة بلون الخلفية تُبعد خطوط خريطة الخلفية عن الحروف الصغيرة، ولا تُرى خارج الخريطة. */
+  text-shadow:
+    0 0 4px var(--surface-100),
+    0 0 10px var(--surface-100),
+    0 0 18px var(--surface-100);
 }
 
 /* مبدّل مواطن أو مقيم. */
@@ -416,6 +447,11 @@
 }
 
 @media (max-width: 600px) {
+  /* العالم كله بعرض الشاشة قرب أعلى البطل، بلا تكبير ولا قص. */
+  .heroMap {
+    mask-position: 50% 40px;
+  }
+
   .hero {
     padding-block: 28px 24px;
   }
