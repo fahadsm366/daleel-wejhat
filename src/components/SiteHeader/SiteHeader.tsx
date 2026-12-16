@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 
 import { ComingSoon } from "@/components/ComingSoon";
 import { Logo } from "@/components/Logo";
-import { MobileMenu, NavLink } from "./SiteHeaderClient";
+import { MobileMenu, NavLink, ThemeToggle } from "./SiteHeaderClient";
 import styles from "./SiteHeader.module.css";
 
 /**
@@ -55,7 +55,10 @@ export function SiteHeader() {
         <nav aria-label={tNav("label")} className={styles.desktopNav}>
           {items}
         </nav>
-        <div className={styles.desktopCta}>{cta}</div>
+        <div className={styles.desktopCta}>
+          <ThemeToggle label={tNav("darkMode")} className={styles.themeToggle} />
+          {cta}
+        </div>
 
         <MobileMenu
           label={tNav("menu")}
@@ -64,6 +67,7 @@ export function SiteHeader() {
           panelClassName={styles.menuPanel}
         >
           <nav aria-label={tNav("label")}>{items}</nav>
+          <ThemeToggle label={tNav("darkMode")} className={`${styles.themeToggle} ${styles.menuToggle}`} />
           {cta}
         </MobileMenu>
       </div>

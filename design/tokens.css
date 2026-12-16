@@ -1,6 +1,8 @@
 /* دليل الوجهات — design tokens. Source of truth: design/tokens.json (مولَّد منه، لا تعدّله يدوياً).
    الهوية الفاتحة (ديسمبر 2026): فيروزي أساسي، مرجاني وأصفر مشمس للزينة، وألوان حالة الدخول
-   مع خلفياتها الفاتحة. كلمة الحالة تُكتب دائماً بجانب اللون. */
+   مع خلفياتها الفاتحة. كلمة الحالة تُكتب دائماً بجانب اللون.
+   الفاتح هو الافتراضي لكل زائر أياً كان إعداد جهازه (ديسمبر 2026): لا يوجد prefers-color-scheme.
+   قيم الداكن في :root[data-theme="dark"] فقط، ويضبطها زر التبديل في الترويسة. */
 
 :root {
   --brand: #0B7A75;
@@ -46,35 +48,6 @@
   --shadow-raised: 0 12px 32px rgba(15,34,53,.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --brand: #3FC1B8;
-    --brand-tint: #0F3330;
-    --brand-deep: #081320;
-    --on-brand: #0B1A26;
-    --on-brand-deep: #FFFFFF;
-    --accent: #FF8A6E;
-    --accent-ink: #FF8A6E;
-    --accent-tint: #3A1E17;
-    --sun: #FFD36B;
-    --on-sun: #0F2235;
-    --sun-ink: #FFD36B;
-    --sun-tint: #3A2F10;
-    --surface-100: #0B1622;
-    --surface-200: #122233;
-    --ink: #E8F0F6;
-    --muted: #A6B6C6;
-    --line: #22364A;
-    --entry-free: #6FCB95;
-    --entry-free-bg: #12301F;
-    --entry-eta: #86B9EA;
-    --entry-eta-bg: #142A42;
-    --entry-visa: #F0918A;
-    --entry-visa-bg: #3A1A17;
-    --focus: #FFD36B;
-    color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] {
   --brand: #3FC1B8;
   --brand-tint: #0F3330;

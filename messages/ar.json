@@ -13,7 +13,8 @@
     "beforeTravel": "قبل أن تسافر",
     "offices": "مكاتب التأشيرات",
     "residentGuide": "دليل المقيم",
-    "requestVisa": "اطلب تأشيرتك"
+    "requestVisa": "اطلب تأشيرتك",
+    "darkMode": "الوضع الداكن"
   },
   "comingSoon": {
     "label": "قريباً",
