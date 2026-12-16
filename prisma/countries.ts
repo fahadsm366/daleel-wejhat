@@ -15,11 +15,14 @@ export const EXPECTED_COUNTRY_COUNT = 199;
 export const SAUDI_NATIONALITY = "SA";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** ثلاثة أحرف لاتينية كبيرة: رمز ISO 3166-1 alpha-3، أو رمز Natural Earth لمن لا رمز ISO له (CYN، SOL، XKX). */
+export const ISO_A3_PATTERN = /^[A-Z]{3}$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export type CountryRow = {
   country: {
     slug: string;
+    isoA3: string;
     nameAr: string;
     nameEn: string;
     region: Region;
@@ -93,6 +96,7 @@ export function parseCountriesFile(json: unknown): CountryRow[] {
 
   const seenSlugs = new Map<string, number>();
   const seenFeaturedOrders = new Map<number, number>();
+  const seenIsoCodes = new Map<string, number>();
   const rows: CountryRow[] = [];
 
   list.forEach((item, i) => {
@@ -105,6 +109,12 @@ export function parseCountriesFile(json: unknown): CountryRow[] {
     const firstIndex = seenSlugs.get(slug);
     if (slug && firstIndex !== undefined) err(`slug مكرر مع الدولة رقم ${firstIndex + 1}`);
     else seenSlugs.set(slug, i);
+
+    const isoA3 = typeof c.isoA3 === "string" ? c.isoA3 : "";
+    if (!ISO_A3_PATTERN.test(isoA3)) err(`isoA3 غير صالح: ${String(c.isoA3)}`);
+    const firstIso = seenIsoCodes.get(isoA3);
+    if (isoA3 && firstIso !== undefined) err(`isoA3 مكرر مع الدولة رقم ${firstIso + 1}`);
+    else seenIsoCodes.set(isoA3, i);
 
     const nameAr = optionalText(c.nameAr);
     const nameEn = optionalText(c.nameEn);
@@ -157,6 +167,7 @@ export function parseCountriesFile(json: unknown): CountryRow[] {
     rows.push({
       country: {
         slug,
+        isoA3,
         nameAr: nameAr!,
         nameEn: nameEn!,
         region: c.region as Region,

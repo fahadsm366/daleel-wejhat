@@ -146,6 +146,9 @@ enum AuditAction {
 model Country {
   id             String          @id @default(cuid())
   slug           String          @unique
+  /// رمز ISO 3166-1 alpha-3 يربط الدولة بشكلها في خريطة العالم (src/data/world-map.ts).
+  /// شمال قبرص وأرض الصومال ليس لهما رمز ISO، فيأخذان رمزي Natural Earth: CYN وSOL. وكوسوفو XKX.
+  isoA3          String          @unique
   nameAr         String
   nameEn         String
   region         Region

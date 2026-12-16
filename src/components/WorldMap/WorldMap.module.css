@@ -1,0 +1,387 @@
+/* خريطة العالم في الرئيسية. كل الألوان من design/tokens.css، فتعمل في الفاتح والداكن معاً.
+   اللون لا يُقرأ وحده: مفتاح الخريطة يكتب كلمة كل لون وعدد دوله، والبطاقة تعرض شارة الحالة بكلمتها. */
+
+.section {
+  padding-block-end: 56px;
+}
+
+.head {
+  margin-block-end: 20px;
+}
+
+.title {
+  font-size: 34px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.intro {
+  margin-block-start: 4px;
+  color: var(--muted);
+}
+
+.map {
+  display: grid;
+  gap: 14px;
+}
+
+/* ───── المبدّل ومفتاح الخريطة ───── */
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px var(--space-6);
+}
+
+.switch {
+  display: inline-flex;
+  gap: 4px;
+  margin: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--line) 70%, var(--surface-100));
+}
+
+.switchOption {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-2) 18px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switchOption:has(:checked) {
+  background: var(--surface-200);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+.switchOption:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* الزر الحقيقي فوق الخيار كله وشفاف: يبقى في ترتيب التنقل ويقرؤه قارئ الشاشة كمجموعة اختيار. */
+.switchInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendCount {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.swatch_free {
+  background: var(--entry-free);
+}
+.swatch_eta {
+  background: var(--entry-eta);
+}
+.swatch_visa {
+  background: var(--entry-visa);
+}
+.swatch_pending {
+  background: repeating-linear-gradient(45deg, var(--muted) 0 2px, var(--surface-200) 2px 5px);
+}
+.swatch_covered {
+  background: var(--brand);
+}
+.swatch_none {
+  background: var(--line);
+}
+
+/* ───── الخريطة ───── */
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-200);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  /* بلا تكبير: السحب العمودي يمرّر الصفحة، والقرص بإصبعين يصل للخريطة. بعد التكبير: السحب يحرّك الخريطة. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.svg[data-zoomed] {
+  touch-action: none;
+  cursor: grab;
+}
+
+.svg[data-zoomed]:active {
+  cursor: grabbing;
+}
+
+.svg path[data-iso] {
+  fill: var(--line);
+  stroke: var(--surface-200);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.svg path[data-tone] {
+  cursor: pointer;
+}
+
+.map[data-mode="entry"] .svg path[data-tone="free"] {
+  fill: var(--entry-free);
+}
+.map[data-mode="entry"] .svg path[data-tone="eta"] {
+  fill: var(--entry-eta);
+}
+.map[data-mode="entry"] .svg path[data-tone="visa"] {
+  fill: var(--entry-visa);
+}
+.map[data-mode="entry"] .svg path[data-tone="pending"] {
+  fill: url(#world-map-pending);
+}
+.map[data-mode="coverage"] .svg path[data-tone] {
+  fill: var(--brand);
+}
+
+.pendingBase {
+  fill: var(--surface-200);
+}
+
+.pendingStripe {
+  fill: var(--muted);
+}
+
+/* حدّ الدولة التي تظهر بطاقتها. */
+.activeOutline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* ───── أزرار التكبير ───── */
+
+.zoom {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-start: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.zoomButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-200);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.zoomButton:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.zoomButton:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.6;
+}
+
+.zoomButton svg,
+.cardClose svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ───── البطاقة ───── */
+
+.card {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 6px;
+  width: max-content;
+  max-width: min(260px, calc(100% - 24px));
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-200);
+  color: var(--ink);
+  box-shadow: var(--shadow-raised);
+  /* بالفأرة تتبع المؤشر ولا تعترضه؛ النقر على الدولة نفسها يفتح صفحتها. */
+  pointer-events: none;
+}
+
+.cardPinned {
+  pointer-events: auto;
+  padding-inline-end: 48px;
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.cardBadge {
+  display: flex;
+}
+
+.cardStay {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cardClose {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.pendingBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border: 1px dashed var(--muted);
+  border-radius: var(--radius-full);
+  background: var(--surface-100);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+/* ───── تحت الخريطة ───── */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-block-start: 10px;
+}
+
+.listLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.credit {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-block-end: var(--space-6);
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .switch {
+    display: flex;
+    width: 100%;
+    padding: 4px;
+  }
+
+  .switchOption {
+    flex: 1;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+
+  .legend {
+    font-size: 13px;
+    gap: 6px 14px;
+  }
+
+  .zoom {
+    inset-block-end: 6px;
+    inset-inline-start: 6px;
+    gap: 4px;
+  }
+}

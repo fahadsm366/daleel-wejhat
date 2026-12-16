@@ -149,6 +149,21 @@ describe("رفض الملفات غير الصالحة", () => {
     assert.equal(problems.length, 3);
   });
 
+  it("يرفض isoA3 مفقوداً أو بغير ثلاثة أحرف كبيرة", () => {
+    const file = copyOfFile();
+    delete file.countries[0]!.isoA3;
+    file.countries[1]!.isoA3 = "bh";
+    file.countries[2]!.isoA3 = "qat";
+    const problems = problemsOf(file).filter((p) => p.includes("isoA3 غير صالح"));
+    assert.equal(problems.length, 3);
+  });
+
+  it("يرفض isoA3 مكرراً ويذكر الدولة الأولى", () => {
+    const file = copyOfFile();
+    file.countries[1]!.isoA3 = file.countries[0]!.isoA3;
+    assert.ok(problemsOf(file).some((p) => p.includes("رقم 2") && p.includes("isoA3 مكرر مع الدولة رقم 1")));
+  });
+
   it("يرفض featuredOrder مكرراً ويذكر الدولة الأولى", () => {
     const file = copyOfFile();
     // جورجيا ترتيبها 1، ونعطي الترتيب نفسه لدولة بعدها في الملف.

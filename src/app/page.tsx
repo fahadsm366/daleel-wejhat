@@ -6,6 +6,7 @@ import { CountryCard } from "@/components/CountryCard";
 import { CountryExplorer } from "@/components/CountryExplorer";
 import { HeroSearch } from "@/components/HeroSearch";
 import { OfficialSourceLine } from "@/components/OfficialSourceLine";
+import { WorldMap } from "@/components/WorldMap";
 import { getCountryList } from "@/lib/countries";
 import { featuredCountries } from "@/lib/country-search";
 import { countEntryGroups, latestVerifiedAt } from "@/lib/entry-groups";
@@ -125,6 +126,8 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
+
+      <WorldMap countries={countries} />
 
       {featured.length > 0 && (
         <section className={styles.band} aria-labelledby="featured-title">

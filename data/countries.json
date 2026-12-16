@@ -4,6 +4,7 @@
  "countries": [
   {
    "slug": "united-arab-emirates",
+   "isoA3": "ARE",
    "nameAr": "الإمارات",
    "nameEn": "United Arab Emirates",
    "region": "gulf",
@@ -24,6 +25,7 @@
   },
   {
    "slug": "bahrain",
+   "isoA3": "BHR",
    "nameAr": "البحرين",
    "nameEn": "Bahrain",
    "region": "gulf",
@@ -44,6 +46,7 @@
   },
   {
    "slug": "qatar",
+   "isoA3": "QAT",
    "nameAr": "قطر",
    "nameEn": "Qatar",
    "region": "gulf",
@@ -64,6 +67,7 @@
   },
   {
    "slug": "kuwait",
+   "isoA3": "KWT",
    "nameAr": "الكويت",
    "nameEn": "Kuwait",
    "region": "gulf",
@@ -84,6 +88,7 @@
   },
   {
    "slug": "oman",
+   "isoA3": "OMN",
    "nameAr": "عُمان",
    "nameEn": "Oman",
    "region": "gulf",
@@ -104,6 +109,7 @@
   },
   {
    "slug": "jordan",
+   "isoA3": "JOR",
    "nameAr": "الأردن",
    "nameEn": "Jordan",
    "region": "middle_east",
@@ -124,6 +130,7 @@
   },
   {
    "slug": "lebanon",
+   "isoA3": "LBN",
    "nameAr": "لبنان",
    "nameEn": "Lebanon",
    "region": "middle_east",
@@ -144,6 +151,7 @@
   },
   {
    "slug": "egypt",
+   "isoA3": "EGY",
    "nameAr": "مصر",
    "nameEn": "Egypt",
    "region": "africa",
@@ -164,6 +172,7 @@
   },
   {
    "slug": "morocco",
+   "isoA3": "MAR",
    "nameAr": "المغرب",
    "nameEn": "Morocco",
    "region": "africa",
@@ -184,6 +193,7 @@
   },
   {
    "slug": "tunisia",
+   "isoA3": "TUN",
    "nameAr": "تونس",
    "nameEn": "Tunisia",
    "region": "africa",
@@ -204,6 +214,7 @@
   },
   {
    "slug": "palestine",
+   "isoA3": "PSE",
    "nameAr": "فلسطين",
    "nameEn": "Palestine",
    "region": "middle_east",
@@ -224,6 +235,7 @@
   },
   {
    "slug": "iran",
+   "isoA3": "IRN",
    "nameAr": "إيران",
    "nameEn": "Iran",
    "region": "middle_east",
@@ -244,6 +256,7 @@
   },
   {
    "slug": "turkey",
+   "isoA3": "TUR",
    "nameAr": "تركيا",
    "nameEn": "Turkey",
    "region": "europe",
@@ -264,6 +277,7 @@
   },
   {
    "slug": "georgia",
+   "isoA3": "GEO",
    "nameAr": "جورجيا",
    "nameEn": "Georgia",
    "region": "asia",
@@ -284,6 +298,7 @@
   },
   {
    "slug": "armenia",
+   "isoA3": "ARM",
    "nameAr": "أرمينيا",
    "nameEn": "Armenia",
    "region": "asia",
@@ -304,6 +319,7 @@
   },
   {
    "slug": "azerbaijan",
+   "isoA3": "AZE",
    "nameAr": "أذربيجان",
    "nameEn": "Azerbaijan",
    "region": "asia",
@@ -324,6 +340,7 @@
   },
   {
    "slug": "kazakhstan",
+   "isoA3": "KAZ",
    "nameAr": "كازاخستان",
    "nameEn": "Kazakhstan",
    "region": "asia",
@@ -344,6 +361,7 @@
   },
   {
    "slug": "kyrgyzstan",
+   "isoA3": "KGZ",
    "nameAr": "قيرغيزستان",
    "nameEn": "Kyrgyzstan",
    "region": "asia",
@@ -364,6 +382,7 @@
   },
   {
    "slug": "uzbekistan",
+   "isoA3": "UZB",
    "nameAr": "أوزبكستان",
    "nameEn": "Uzbekistan",
    "region": "asia",
@@ -384,6 +403,7 @@
   },
   {
    "slug": "tajikistan",
+   "isoA3": "TJK",
    "nameAr": "طاجيكستان",
    "nameEn": "Tajikistan",
    "region": "asia",
@@ -404,6 +424,7 @@
   },
   {
    "slug": "pakistan",
+   "isoA3": "PAK",
    "nameAr": "باكستان",
    "nameEn": "Pakistan",
    "region": "asia",
@@ -424,6 +445,7 @@
   },
   {
    "slug": "china",
+   "isoA3": "CHN",
    "nameAr": "الصين",
    "nameEn": "China",
    "region": "asia",
@@ -444,6 +466,7 @@
   },
   {
    "slug": "hong-kong",
+   "isoA3": "HKG",
    "nameAr": "هونغ كونغ",
    "nameEn": "Hong Kong",
    "region": "asia",
@@ -464,6 +487,7 @@
   },
   {
    "slug": "macau",
+   "isoA3": "MAC",
    "nameAr": "ماكاو",
    "nameEn": "Macau",
    "region": "asia",
@@ -484,6 +508,7 @@
   },
   {
    "slug": "malaysia",
+   "isoA3": "MYS",
    "nameAr": "ماليزيا",
    "nameEn": "Malaysia",
    "region": "asia",
@@ -504,6 +529,7 @@
   },
   {
    "slug": "singapore",
+   "isoA3": "SGP",
    "nameAr": "سنغافورة",
    "nameEn": "Singapore",
    "region": "asia",
@@ -524,6 +550,7 @@
   },
   {
    "slug": "thailand",
+   "isoA3": "THA",
    "nameAr": "تايلاند",
    "nameEn": "Thailand",
    "region": "asia",
@@ -544,6 +571,7 @@
   },
   {
    "slug": "philippines",
+   "isoA3": "PHL",
    "nameAr": "الفلبين",
    "nameEn": "Philippines",
    "region": "asia",
@@ -564,6 +592,7 @@
   },
   {
    "slug": "indonesia",
+   "isoA3": "IDN",
    "nameAr": "إندونيسيا",
    "nameEn": "Indonesia",
    "region": "asia",
@@ -584,6 +613,7 @@
   },
   {
    "slug": "maldives",
+   "isoA3": "MDV",
    "nameAr": "المالديف",
    "nameEn": "Maldives",
    "region": "asia",
@@ -604,6 +634,7 @@
   },
   {
    "slug": "sri-lanka",
+   "isoA3": "LKA",
    "nameAr": "سريلانكا",
    "nameEn": "Sri Lanka",
    "region": "asia",
@@ -624,6 +655,7 @@
   },
   {
    "slug": "nepal",
+   "isoA3": "NPL",
    "nameAr": "نيبال",
    "nameEn": "Nepal",
    "region": "asia",
@@ -644,6 +676,7 @@
   },
   {
    "slug": "bangladesh",
+   "isoA3": "BGD",
    "nameAr": "بنغلاديش",
    "nameEn": "Bangladesh",
    "region": "asia",
@@ -664,6 +697,7 @@
   },
   {
    "slug": "brunei",
+   "isoA3": "BRN",
    "nameAr": "بروناي",
    "nameEn": "Brunei",
    "region": "asia",
@@ -684,6 +718,7 @@
   },
   {
    "slug": "cambodia",
+   "isoA3": "KHM",
    "nameAr": "كمبوديا",
    "nameEn": "Cambodia",
    "region": "asia",
@@ -704,6 +739,7 @@
   },
   {
    "slug": "laos",
+   "isoA3": "LAO",
    "nameAr": "لاوس",
    "nameEn": "Laos",
    "region": "asia",
@@ -724,6 +760,7 @@
   },
   {
    "slug": "timor-leste",
+   "isoA3": "TLS",
    "nameAr": "تيمور الشرقية",
    "nameEn": "Timor-Leste",
    "region": "asia",
@@ -744,6 +781,7 @@
   },
   {
    "slug": "india",
+   "isoA3": "IND",
    "nameAr": "الهند",
    "nameEn": "India",
    "region": "asia",
@@ -764,6 +802,7 @@
   },
   {
    "slug": "japan",
+   "isoA3": "JPN",
    "nameAr": "اليابان",
    "nameEn": "Japan",
    "region": "asia",
@@ -784,6 +823,7 @@
   },
   {
    "slug": "south-korea",
+   "isoA3": "KOR",
    "nameAr": "كوريا الجنوبية",
    "nameEn": "South Korea",
    "region": "asia",
@@ -804,6 +844,7 @@
   },
   {
    "slug": "taiwan",
+   "isoA3": "TWN",
    "nameAr": "تايوان",
    "nameEn": "Taiwan",
    "region": "asia",
@@ -824,6 +865,7 @@
   },
   {
    "slug": "mongolia",
+   "isoA3": "MNG",
    "nameAr": "منغوليا",
    "nameEn": "Mongolia",
    "region": "asia",
@@ -844,6 +886,7 @@
   },
   {
    "slug": "vietnam",
+   "isoA3": "VNM",
    "nameAr": "فيتنام",
    "nameEn": "Vietnam",
    "region": "asia",
@@ -864,6 +907,7 @@
   },
   {
    "slug": "myanmar",
+   "isoA3": "MMR",
    "nameAr": "ميانمار",
    "nameEn": "Myanmar",
    "region": "asia",
@@ -884,6 +928,7 @@
   },
   {
    "slug": "bhutan",
+   "isoA3": "BTN",
    "nameAr": "بوتان",
    "nameEn": "Bhutan",
    "region": "asia",
@@ -904,6 +949,7 @@
   },
   {
    "slug": "afghanistan",
+   "isoA3": "AFG",
    "nameAr": "أفغانستان",
    "nameEn": "Afghanistan",
    "region": "asia",
@@ -924,6 +970,7 @@
   },
   {
    "slug": "iraq",
+   "isoA3": "IRQ",
    "nameAr": "العراق",
    "nameEn": "Iraq",
    "region": "middle_east",
@@ -944,6 +991,7 @@
   },
   {
    "slug": "syria",
+   "isoA3": "SYR",
    "nameAr": "سوريا",
    "nameEn": "Syria",
    "region": "middle_east",
@@ -964,6 +1012,7 @@
   },
   {
    "slug": "yemen",
+   "isoA3": "YEM",
    "nameAr": "اليمن",
    "nameEn": "Yemen",
    "region": "middle_east",
@@ -984,6 +1033,7 @@
   },
   {
    "slug": "turkmenistan",
+   "isoA3": "TKM",
    "nameAr": "تركمانستان",
    "nameEn": "Turkmenistan",
    "region": "asia",
@@ -1004,6 +1054,7 @@
   },
   {
    "slug": "north-korea",
+   "isoA3": "PRK",
    "nameAr": "كوريا الشمالية",
    "nameEn": "North Korea",
    "region": "asia",
@@ -1024,6 +1075,7 @@
   },
   {
    "slug": "united-kingdom",
+   "isoA3": "GBR",
    "nameAr": "المملكة المتحدة",
    "nameEn": "United Kingdom",
    "region": "europe",
@@ -1044,6 +1096,7 @@
   },
   {
    "slug": "ireland",
+   "isoA3": "IRL",
    "nameAr": "أيرلندا",
    "nameEn": "Ireland",
    "region": "europe",
@@ -1064,6 +1117,7 @@
   },
   {
    "slug": "albania",
+   "isoA3": "ALB",
    "nameAr": "ألبانيا",
    "nameEn": "Albania",
    "region": "europe",
@@ -1084,6 +1138,7 @@
   },
   {
    "slug": "montenegro",
+   "isoA3": "MNE",
    "nameAr": "الجبل الأسود",
    "nameEn": "Montenegro",
    "region": "europe",
@@ -1106,6 +1161,7 @@
   },
   {
    "slug": "bosnia-and-herzegovina",
+   "isoA3": "BIH",
    "nameAr": "البوسنة والهرسك",
    "nameEn": "Bosnia and Herzegovina",
    "region": "europe",
@@ -1126,6 +1182,7 @@
   },
   {
    "slug": "kosovo",
+   "isoA3": "XKX",
    "nameAr": "كوسوفو",
    "nameEn": "Kosovo",
    "region": "europe",
@@ -1146,6 +1203,7 @@
   },
   {
    "slug": "serbia",
+   "isoA3": "SRB",
    "nameAr": "صربيا",
    "nameEn": "Serbia",
    "region": "europe",
@@ -1166,6 +1224,7 @@
   },
   {
    "slug": "belarus",
+   "isoA3": "BLR",
    "nameAr": "بيلاروسيا",
    "nameEn": "Belarus",
    "region": "europe",
@@ -1186,6 +1245,7 @@
   },
   {
    "slug": "russia",
+   "isoA3": "RUS",
    "nameAr": "روسيا",
    "nameEn": "Russia",
    "region": "europe",
@@ -1206,6 +1266,7 @@
   },
   {
    "slug": "ukraine",
+   "isoA3": "UKR",
    "nameAr": "أوكرانيا",
    "nameEn": "Ukraine",
    "region": "europe",
@@ -1226,6 +1287,7 @@
   },
   {
    "slug": "moldova",
+   "isoA3": "MDA",
    "nameAr": "مولدوفا",
    "nameEn": "Moldova",
    "region": "europe",
@@ -1246,6 +1308,7 @@
   },
   {
    "slug": "north-macedonia",
+   "isoA3": "MKD",
    "nameAr": "مقدونيا الشمالية",
    "nameEn": "North Macedonia",
    "region": "europe",
@@ -1266,6 +1329,7 @@
   },
   {
    "slug": "northern-cyprus",
+   "isoA3": "CYN",
    "nameAr": "قبرص الشمالية",
    "nameEn": "Northern Cyprus",
    "region": "europe",
@@ -1286,6 +1350,7 @@
   },
   {
    "slug": "cyprus",
+   "isoA3": "CYP",
    "nameAr": "قبرص",
    "nameEn": "Cyprus",
    "region": "europe",
@@ -1306,6 +1371,7 @@
   },
   {
    "slug": "andorra",
+   "isoA3": "AND",
    "nameAr": "أندورا",
    "nameEn": "Andorra",
    "region": "europe",
@@ -1326,6 +1392,7 @@
   },
   {
    "slug": "monaco",
+   "isoA3": "MCO",
    "nameAr": "موناكو",
    "nameEn": "Monaco",
    "region": "europe",
@@ -1346,6 +1413,7 @@
   },
   {
    "slug": "san-marino",
+   "isoA3": "SMR",
    "nameAr": "سان مارينو",
    "nameEn": "San Marino",
    "region": "europe",
@@ -1366,6 +1434,7 @@
   },
   {
    "slug": "vatican-city",
+   "isoA3": "VAT",
    "nameAr": "الفاتيكان",
    "nameEn": "Vatican City",
    "region": "europe",
@@ -1386,6 +1455,7 @@
   },
   {
    "slug": "austria",
+   "isoA3": "AUT",
    "nameAr": "النمسا",
    "nameEn": "Austria",
    "region": "europe",
@@ -1406,6 +1476,7 @@
   },
   {
    "slug": "belgium",
+   "isoA3": "BEL",
    "nameAr": "بلجيكا",
    "nameEn": "Belgium",
    "region": "europe",
@@ -1426,6 +1497,7 @@
   },
   {
    "slug": "bulgaria",
+   "isoA3": "BGR",
    "nameAr": "بلغاريا",
    "nameEn": "Bulgaria",
    "region": "europe",
@@ -1446,6 +1518,7 @@
   },
   {
    "slug": "croatia",
+   "isoA3": "HRV",
    "nameAr": "كرواتيا",
    "nameEn": "Croatia",
    "region": "europe",
@@ -1466,6 +1539,7 @@
   },
   {
    "slug": "czech-republic",
+   "isoA3": "CZE",
    "nameAr": "التشيك",
    "nameEn": "Czech Republic",
    "region": "europe",
@@ -1486,6 +1560,7 @@
   },
   {
    "slug": "denmark",
+   "isoA3": "DNK",
    "nameAr": "الدنمارك",
    "nameEn": "Denmark",
    "region": "europe",
@@ -1506,6 +1581,7 @@
   },
   {
    "slug": "estonia",
+   "isoA3": "EST",
    "nameAr": "إستونيا",
    "nameEn": "Estonia",
    "region": "europe",
@@ -1526,6 +1602,7 @@
   },
   {
    "slug": "finland",
+   "isoA3": "FIN",
    "nameAr": "فنلندا",
    "nameEn": "Finland",
    "region": "europe",
@@ -1546,6 +1623,7 @@
   },
   {
    "slug": "france",
+   "isoA3": "FRA",
    "nameAr": "فرنسا",
    "nameEn": "France",
    "region": "europe",
@@ -1566,6 +1644,7 @@
   },
   {
    "slug": "germany",
+   "isoA3": "DEU",
    "nameAr": "ألمانيا",
    "nameEn": "Germany",
    "region": "europe",
@@ -1586,6 +1665,7 @@
   },
   {
    "slug": "greece",
+   "isoA3": "GRC",
    "nameAr": "اليونان",
    "nameEn": "Greece",
    "region": "europe",
@@ -1606,6 +1686,7 @@
   },
   {
    "slug": "hungary",
+   "isoA3": "HUN",
    "nameAr": "المجر",
    "nameEn": "Hungary",
    "region": "europe",
@@ -1626,6 +1707,7 @@
   },
   {
    "slug": "iceland",
+   "isoA3": "ISL",
    "nameAr": "آيسلندا",
    "nameEn": "Iceland",
    "region": "europe",
@@ -1646,6 +1728,7 @@
   },
   {
    "slug": "italy",
+   "isoA3": "ITA",
    "nameAr": "إيطاليا",
    "nameEn": "Italy",
    "region": "europe",
@@ -1666,6 +1749,7 @@
   },
   {
    "slug": "latvia",
+   "isoA3": "LVA",
    "nameAr": "لاتفيا",
    "nameEn": "Latvia",
    "region": "europe",
@@ -1686,6 +1770,7 @@
   },
   {
    "slug": "liechtenstein",
+   "isoA3": "LIE",
    "nameAr": "ليختنشتاين",
    "nameEn": "Liechtenstein",
    "region": "europe",
@@ -1706,6 +1791,7 @@
   },
   {
    "slug": "lithuania",
+   "isoA3": "LTU",
    "nameAr": "ليتوانيا",
    "nameEn": "Lithuania",
    "region": "europe",
@@ -1726,6 +1812,7 @@
   },
   {
    "slug": "luxembourg",
+   "isoA3": "LUX",
    "nameAr": "لوكسمبورغ",
    "nameEn": "Luxembourg",
    "region": "europe",
@@ -1746,6 +1833,7 @@
   },
   {
    "slug": "malta",
+   "isoA3": "MLT",
    "nameAr": "مالطا",
    "nameEn": "Malta",
    "region": "europe",
@@ -1766,6 +1854,7 @@
   },
   {
    "slug": "netherlands",
+   "isoA3": "NLD",
    "nameAr": "هولندا",
    "nameEn": "Netherlands",
    "region": "europe",
@@ -1786,6 +1875,7 @@
   },
   {
    "slug": "norway",
+   "isoA3": "NOR",
    "nameAr": "النرويج",
    "nameEn": "Norway",
    "region": "europe",
@@ -1806,6 +1896,7 @@
   },
   {
    "slug": "poland",
+   "isoA3": "POL",
    "nameAr": "بولندا",
    "nameEn": "Poland",
    "region": "europe",
@@ -1826,6 +1917,7 @@
   },
   {
    "slug": "portugal",
+   "isoA3": "PRT",
    "nameAr": "البرتغال",
    "nameEn": "Portugal",
    "region": "europe",
@@ -1846,6 +1938,7 @@
   },
   {
    "slug": "romania",
+   "isoA3": "ROU",
    "nameAr": "رومانيا",
    "nameEn": "Romania",
    "region": "europe",
@@ -1866,6 +1959,7 @@
   },
   {
    "slug": "slovakia",
+   "isoA3": "SVK",
    "nameAr": "سلوفاكيا",
    "nameEn": "Slovakia",
    "region": "europe",
@@ -1886,6 +1980,7 @@
   },
   {
    "slug": "slovenia",
+   "isoA3": "SVN",
    "nameAr": "سلوفينيا",
    "nameEn": "Slovenia",
    "region": "europe",
@@ -1906,6 +2001,7 @@
   },
   {
    "slug": "spain",
+   "isoA3": "ESP",
    "nameAr": "إسبانيا",
    "nameEn": "Spain",
    "region": "europe",
@@ -1926,6 +2022,7 @@
   },
   {
    "slug": "sweden",
+   "isoA3": "SWE",
    "nameAr": "السويد",
    "nameEn": "Sweden",
    "region": "europe",
@@ -1946,6 +2043,7 @@
   },
   {
    "slug": "switzerland",
+   "isoA3": "CHE",
    "nameAr": "سويسرا",
    "nameEn": "Switzerland",
    "region": "europe",
@@ -1966,6 +2064,7 @@
   },
   {
    "slug": "algeria",
+   "isoA3": "DZA",
    "nameAr": "الجزائر",
    "nameEn": "Algeria",
    "region": "africa",
@@ -1986,6 +2085,7 @@
   },
   {
    "slug": "libya",
+   "isoA3": "LBY",
    "nameAr": "ليبيا",
    "nameEn": "Libya",
    "region": "africa",
@@ -2006,6 +2106,7 @@
   },
   {
    "slug": "sudan",
+   "isoA3": "SDN",
    "nameAr": "السودان",
    "nameEn": "Sudan",
    "region": "africa",
@@ -2026,6 +2127,7 @@
   },
   {
    "slug": "south-sudan",
+   "isoA3": "SSD",
    "nameAr": "جنوب السودان",
    "nameEn": "South Sudan",
    "region": "africa",
@@ -2046,6 +2148,7 @@
   },
   {
    "slug": "mauritania",
+   "isoA3": "MRT",
    "nameAr": "موريتانيا",
    "nameEn": "Mauritania",
    "region": "africa",
@@ -2066,6 +2169,7 @@
   },
   {
    "slug": "somalia",
+   "isoA3": "SOM",
    "nameAr": "الصومال",
    "nameEn": "Somalia",
    "region": "africa",
@@ -2086,6 +2190,7 @@
   },
   {
    "slug": "somaliland",
+   "isoA3": "SOL",
    "nameAr": "أرض الصومال",
    "nameEn": "Somaliland",
    "region": "africa",
@@ -2106,6 +2211,7 @@
   },
   {
    "slug": "djibouti",
+   "isoA3": "DJI",
    "nameAr": "جيبوتي",
    "nameEn": "Djibouti",
    "region": "africa",
@@ -2126,6 +2232,7 @@
   },
   {
    "slug": "comoros",
+   "isoA3": "COM",
    "nameAr": "جزر القمر",
    "nameEn": "Comoros",
    "region": "africa",
@@ -2146,6 +2253,7 @@
   },
   {
    "slug": "ethiopia",
+   "isoA3": "ETH",
    "nameAr": "إثيوبيا",
    "nameEn": "Ethiopia",
    "region": "africa",
@@ -2166,6 +2274,7 @@
   },
   {
    "slug": "kenya",
+   "isoA3": "KEN",
    "nameAr": "كينيا",
    "nameEn": "Kenya",
    "region": "africa",
@@ -2186,6 +2295,7 @@
   },
   {
    "slug": "tanzania",
+   "isoA3": "TZA",
    "nameAr": "تنزانيا",
    "nameEn": "Tanzania",
    "region": "africa",
@@ -2206,6 +2316,7 @@
   },
   {
    "slug": "uganda",
+   "isoA3": "UGA",
    "nameAr": "أوغندا",
    "nameEn": "Uganda",
    "region": "africa",
@@ -2226,6 +2337,7 @@
   },
   {
    "slug": "rwanda",
+   "isoA3": "RWA",
    "nameAr": "رواندا",
    "nameEn": "Rwanda",
    "region": "africa",
@@ -2246,6 +2358,7 @@
   },
   {
    "slug": "burundi",
+   "isoA3": "BDI",
    "nameAr": "بوروندي",
    "nameEn": "Burundi",
    "region": "africa",
@@ -2266,6 +2379,7 @@
   },
   {
    "slug": "south-africa",
+   "isoA3": "ZAF",
    "nameAr": "جنوب أفريقيا",
    "nameEn": "South Africa",
    "region": "africa",
@@ -2286,6 +2400,7 @@
   },
   {
    "slug": "botswana",
+   "isoA3": "BWA",
    "nameAr": "بوتسوانا",
    "nameEn": "Botswana",
    "region": "africa",
@@ -2306,6 +2421,7 @@
   },
   {
    "slug": "zambia",
+   "isoA3": "ZMB",
    "nameAr": "زامبيا",
    "nameEn": "Zambia",
    "region": "africa",
@@ -2326,6 +2442,7 @@
   },
   {
    "slug": "zimbabwe",
+   "isoA3": "ZWE",
    "nameAr": "زيمبابوي",
    "nameEn": "Zimbabwe",
    "region": "africa",
@@ -2346,6 +2463,7 @@
   },
   {
    "slug": "mozambique",
+   "isoA3": "MOZ",
    "nameAr": "موزمبيق",
    "nameEn": "Mozambique",
    "region": "africa",
@@ -2366,6 +2484,7 @@
   },
   {
    "slug": "malawi",
+   "isoA3": "MWI",
    "nameAr": "ملاوي",
    "nameEn": "Malawi",
    "region": "africa",
@@ -2386,6 +2505,7 @@
   },
   {
    "slug": "madagascar",
+   "isoA3": "MDG",
    "nameAr": "مدغشقر",
    "nameEn": "Madagascar",
    "region": "africa",
@@ -2406,6 +2526,7 @@
   },
   {
    "slug": "mauritius",
+   "isoA3": "MUS",
    "nameAr": "موريشيوس",
    "nameEn": "Mauritius",
    "region": "africa",
@@ -2426,6 +2547,7 @@
   },
   {
    "slug": "seychelles",
+   "isoA3": "SYC",
    "nameAr": "سيشل",
    "nameEn": "Seychelles",
    "region": "africa",
@@ -2446,6 +2568,7 @@
   },
   {
    "slug": "angola",
+   "isoA3": "AGO",
    "nameAr": "أنغولا",
    "nameEn": "Angola",
    "region": "africa",
@@ -2466,6 +2589,7 @@
   },
   {
    "slug": "namibia",
+   "isoA3": "NAM",
    "nameAr": "ناميبيا",
    "nameEn": "Namibia",
    "region": "africa",
@@ -2486,6 +2610,7 @@
   },
   {
    "slug": "eswatini",
+   "isoA3": "SWZ",
    "nameAr": "إسواتيني",
    "nameEn": "Eswatini",
    "region": "africa",
@@ -2506,6 +2631,7 @@
   },
   {
    "slug": "lesotho",
+   "isoA3": "LSO",
    "nameAr": "ليسوتو",
    "nameEn": "Lesotho",
    "region": "africa",
@@ -2526,6 +2652,7 @@
   },
   {
    "slug": "cape-verde",
+   "isoA3": "CPV",
    "nameAr": "الرأس الأخضر",
    "nameEn": "Cape Verde",
    "region": "africa",
@@ -2546,6 +2673,7 @@
   },
   {
    "slug": "guinea-bissau",
+   "isoA3": "GNB",
    "nameAr": "غينيا بيساو",
    "nameEn": "Guinea-Bissau",
    "region": "africa",
@@ -2566,6 +2694,7 @@
   },
   {
    "slug": "guinea",
+   "isoA3": "GIN",
    "nameAr": "غينيا",
    "nameEn": "Guinea",
    "region": "africa",
@@ -2586,6 +2715,7 @@
   },
   {
    "slug": "sierra-leone",
+   "isoA3": "SLE",
    "nameAr": "سيراليون",
    "nameEn": "Sierra Leone",
    "region": "africa",
@@ -2606,6 +2736,7 @@
   },
   {
    "slug": "cote-d-ivoire",
+   "isoA3": "CIV",
    "nameAr": "ساحل العاج",
    "nameEn": "Côte d'Ivoire",
    "region": "africa",
@@ -2626,6 +2757,7 @@
   },
   {
    "slug": "benin",
+   "isoA3": "BEN",
    "nameAr": "بنين",
    "nameEn": "Benin",
    "region": "africa",
@@ -2646,6 +2778,7 @@
   },
   {
    "slug": "togo",
+   "isoA3": "TGO",
    "nameAr": "توغو",
    "nameEn": "Togo",
    "region": "africa",
@@ -2666,6 +2799,7 @@
   },
   {
    "slug": "nigeria",
+   "isoA3": "NGA",
    "nameAr": "نيجيريا",
    "nameEn": "Nigeria",
    "region": "africa",
@@ -2686,6 +2820,7 @@
   },
   {
    "slug": "gabon",
+   "isoA3": "GAB",
    "nameAr": "الغابون",
    "nameEn": "Gabon",
    "region": "africa",
@@ -2706,6 +2841,7 @@
   },
   {
    "slug": "cameroon",
+   "isoA3": "CMR",
    "nameAr": "الكاميرون",
    "nameEn": "Cameroon",
    "region": "africa",
@@ -2726,6 +2862,7 @@
   },
   {
    "slug": "equatorial-guinea",
+   "isoA3": "GNQ",
    "nameAr": "غينيا الاستوائية",
    "nameEn": "Equatorial Guinea",
    "region": "africa",
@@ -2746,6 +2883,7 @@
   },
   {
    "slug": "dr-congo",
+   "isoA3": "COD",
    "nameAr": "الكونغو الديمقراطية",
    "nameEn": "DR Congo",
    "region": "africa",
@@ -2766,6 +2904,7 @@
   },
   {
    "slug": "burkina-faso",
+   "isoA3": "BFA",
    "nameAr": "بوركينا فاسو",
    "nameEn": "Burkina Faso",
    "region": "africa",
@@ -2786,6 +2925,7 @@
   },
   {
    "slug": "chad",
+   "isoA3": "TCD",
    "nameAr": "تشاد",
    "nameEn": "Chad",
    "region": "africa",
@@ -2806,6 +2946,7 @@
   },
   {
    "slug": "sao-tom-and-principe",
+   "isoA3": "STP",
    "nameAr": "ساو تومي وبرينسيب",
    "nameEn": "São Tomé and Príncipe",
    "region": "africa",
@@ -2826,6 +2967,7 @@
   },
   {
    "slug": "ghana",
+   "isoA3": "GHA",
    "nameAr": "غانا",
    "nameEn": "Ghana",
    "region": "africa",
@@ -2846,6 +2988,7 @@
   },
   {
    "slug": "senegal",
+   "isoA3": "SEN",
    "nameAr": "السنغال",
    "nameEn": "Senegal",
    "region": "africa",
@@ -2866,6 +3009,7 @@
   },
   {
    "slug": "mali",
+   "isoA3": "MLI",
    "nameAr": "مالي",
    "nameEn": "Mali",
    "region": "africa",
@@ -2886,6 +3030,7 @@
   },
   {
    "slug": "niger",
+   "isoA3": "NER",
    "nameAr": "النيجر",
    "nameEn": "Niger",
    "region": "africa",
@@ -2906,6 +3051,7 @@
   },
   {
    "slug": "gambia",
+   "isoA3": "GMB",
    "nameAr": "غامبيا",
    "nameEn": "Gambia",
    "region": "africa",
@@ -2926,6 +3072,7 @@
   },
   {
    "slug": "liberia",
+   "isoA3": "LBR",
    "nameAr": "ليبيريا",
    "nameEn": "Liberia",
    "region": "africa",
@@ -2946,6 +3093,7 @@
   },
   {
    "slug": "eritrea",
+   "isoA3": "ERI",
    "nameAr": "إريتريا",
    "nameEn": "Eritrea",
    "region": "africa",
@@ -2966,6 +3114,7 @@
   },
   {
    "slug": "republic-of-the-congo",
+   "isoA3": "COG",
    "nameAr": "الكونغو",
    "nameEn": "Republic of the Congo",
    "region": "africa",
@@ -2986,6 +3135,7 @@
   },
   {
    "slug": "central-african-republic",
+   "isoA3": "CAF",
    "nameAr": "أفريقيا الوسطى",
    "nameEn": "Central African Republic",
    "region": "africa",
@@ -3006,6 +3156,7 @@
   },
   {
    "slug": "united-states",
+   "isoA3": "USA",
    "nameAr": "الولايات المتحدة",
    "nameEn": "United States",
    "region": "north_central_america",
@@ -3026,6 +3177,7 @@
   },
   {
    "slug": "canada",
+   "isoA3": "CAN",
    "nameAr": "كندا",
    "nameEn": "Canada",
    "region": "north_central_america",
@@ -3046,6 +3198,7 @@
   },
   {
    "slug": "mexico",
+   "isoA3": "MEX",
    "nameAr": "المكسيك",
    "nameEn": "Mexico",
    "region": "north_central_america",
@@ -3066,6 +3219,7 @@
   },
   {
    "slug": "guatemala",
+   "isoA3": "GTM",
    "nameAr": "غواتيمالا",
    "nameEn": "Guatemala",
    "region": "north_central_america",
@@ -3086,6 +3240,7 @@
   },
   {
    "slug": "honduras",
+   "isoA3": "HND",
    "nameAr": "هندوراس",
    "nameEn": "Honduras",
    "region": "north_central_america",
@@ -3106,6 +3261,7 @@
   },
   {
    "slug": "el-salvador",
+   "isoA3": "SLV",
    "nameAr": "السلفادور",
    "nameEn": "El Salvador",
    "region": "north_central_america",
@@ -3126,6 +3282,7 @@
   },
   {
    "slug": "nicaragua",
+   "isoA3": "NIC",
    "nameAr": "نيكاراغوا",
    "nameEn": "Nicaragua",
    "region": "north_central_america",
@@ -3146,6 +3303,7 @@
   },
   {
    "slug": "panama",
+   "isoA3": "PAN",
    "nameAr": "بنما",
    "nameEn": "Panama",
    "region": "north_central_america",
@@ -3166,6 +3324,7 @@
   },
   {
    "slug": "costa-rica",
+   "isoA3": "CRI",
    "nameAr": "كوستاريكا",
    "nameEn": "Costa Rica",
    "region": "north_central_america",
@@ -3186,6 +3345,7 @@
   },
   {
    "slug": "belize",
+   "isoA3": "BLZ",
    "nameAr": "بليز",
    "nameEn": "Belize",
    "region": "north_central_america",
@@ -3206,6 +3366,7 @@
   },
   {
    "slug": "barbados",
+   "isoA3": "BRB",
    "nameAr": "باربادوس",
    "nameEn": "Barbados",
    "region": "caribbean",
@@ -3226,6 +3387,7 @@
   },
   {
    "slug": "dominica",
+   "isoA3": "DMA",
    "nameAr": "دومينيكا",
    "nameEn": "Dominica",
    "region": "caribbean",
@@ -3246,6 +3408,7 @@
   },
   {
    "slug": "saint-vincent-and-the-grenadines",
+   "isoA3": "VCT",
    "nameAr": "سانت فنسنت والغرينادين",
    "nameEn": "Saint Vincent and the Grenadines",
    "region": "caribbean",
@@ -3266,6 +3429,7 @@
   },
   {
    "slug": "saint-kitts-and-nevis",
+   "isoA3": "KNA",
    "nameAr": "سانت كيتس ونيفيس",
    "nameEn": "Saint Kitts and Nevis",
    "region": "caribbean",
@@ -3286,6 +3450,7 @@
   },
   {
    "slug": "haiti",
+   "isoA3": "HTI",
    "nameAr": "هايتي",
    "nameEn": "Haiti",
    "region": "caribbean",
@@ -3306,6 +3471,7 @@
   },
   {
    "slug": "cuba",
+   "isoA3": "CUB",
    "nameAr": "كوبا",
    "nameEn": "Cuba",
    "region": "caribbean",
@@ -3326,6 +3492,7 @@
   },
   {
    "slug": "bahamas",
+   "isoA3": "BHS",
    "nameAr": "جزر البهاما",
    "nameEn": "Bahamas",
    "region": "caribbean",
@@ -3346,6 +3513,7 @@
   },
   {
    "slug": "antigua-and-barbuda",
+   "isoA3": "ATG",
    "nameAr": "أنتيغوا وباربودا",
    "nameEn": "Antigua and Barbuda",
    "region": "caribbean",
@@ -3366,6 +3534,7 @@
   },
   {
    "slug": "trinidad-and-tobago",
+   "isoA3": "TTO",
    "nameAr": "ترينيداد وتوباغو",
    "nameEn": "Trinidad and Tobago",
    "region": "caribbean",
@@ -3386,6 +3555,7 @@
   },
   {
    "slug": "jamaica",
+   "isoA3": "JAM",
    "nameAr": "جامايكا",
    "nameEn": "Jamaica",
    "region": "caribbean",
@@ -3406,6 +3576,7 @@
   },
   {
    "slug": "dominican-republic",
+   "isoA3": "DOM",
    "nameAr": "الدومينيكان",
    "nameEn": "Dominican Republic",
    "region": "caribbean",
@@ -3426,6 +3597,7 @@
   },
   {
    "slug": "grenada",
+   "isoA3": "GRD",
    "nameAr": "غرينادا",
    "nameEn": "Grenada",
    "region": "caribbean",
@@ -3446,6 +3618,7 @@
   },
   {
    "slug": "saint-lucia",
+   "isoA3": "LCA",
    "nameAr": "سانت لوسيا",
    "nameEn": "Saint Lucia",
    "region": "caribbean",
@@ -3466,6 +3639,7 @@
   },
   {
    "slug": "ecuador",
+   "isoA3": "ECU",
    "nameAr": "الإكوادور",
    "nameEn": "Ecuador",
    "region": "south_america",
@@ -3486,6 +3660,7 @@
   },
   {
    "slug": "suriname",
+   "isoA3": "SUR",
    "nameAr": "سورينام",
    "nameEn": "Suriname",
    "region": "south_america",
@@ -3506,6 +3681,7 @@
   },
   {
    "slug": "guyana",
+   "isoA3": "GUY",
    "nameAr": "غيانا",
    "nameEn": "Guyana",
    "region": "south_america",
@@ -3526,6 +3702,7 @@
   },
   {
    "slug": "bolivia",
+   "isoA3": "BOL",
    "nameAr": "بوليفيا",
    "nameEn": "Bolivia",
    "region": "south_america",
@@ -3546,6 +3723,7 @@
   },
   {
    "slug": "colombia",
+   "isoA3": "COL",
    "nameAr": "كولومبيا",
    "nameEn": "Colombia",
    "region": "south_america",
@@ -3566,6 +3744,7 @@
   },
   {
    "slug": "venezuela",
+   "isoA3": "VEN",
    "nameAr": "فنزويلا",
    "nameEn": "Venezuela",
    "region": "south_america",
@@ -3586,6 +3765,7 @@
   },
   {
    "slug": "argentina",
+   "isoA3": "ARG",
    "nameAr": "الأرجنتين",
    "nameEn": "Argentina",
    "region": "south_america",
@@ -3606,6 +3786,7 @@
   },
   {
    "slug": "brazil",
+   "isoA3": "BRA",
    "nameAr": "البرازيل",
    "nameEn": "Brazil",
    "region": "south_america",
@@ -3626,6 +3807,7 @@
   },
   {
    "slug": "chile",
+   "isoA3": "CHL",
    "nameAr": "تشيلي",
    "nameEn": "Chile",
    "region": "south_america",
@@ -3646,6 +3828,7 @@
   },
   {
    "slug": "peru",
+   "isoA3": "PER",
    "nameAr": "بيرو",
    "nameEn": "Peru",
    "region": "south_america",
@@ -3666,6 +3849,7 @@
   },
   {
    "slug": "uruguay",
+   "isoA3": "URY",
    "nameAr": "الأوروغواي",
    "nameEn": "Uruguay",
    "region": "south_america",
@@ -3686,6 +3870,7 @@
   },
   {
    "slug": "paraguay",
+   "isoA3": "PRY",
    "nameAr": "باراغواي",
    "nameEn": "Paraguay",
    "region": "south_america",
@@ -3706,6 +3891,7 @@
   },
   {
    "slug": "australia",
+   "isoA3": "AUS",
    "nameAr": "أستراليا",
    "nameEn": "Australia",
    "region": "oceania",
@@ -3726,6 +3912,7 @@
   },
   {
    "slug": "new-zealand",
+   "isoA3": "NZL",
    "nameAr": "نيوزيلندا",
    "nameEn": "New Zealand",
    "region": "oceania",
@@ -3746,6 +3933,7 @@
   },
   {
    "slug": "fiji",
+   "isoA3": "FJI",
    "nameAr": "فيجي",
    "nameEn": "Fiji",
    "region": "oceania",
@@ -3766,6 +3954,7 @@
   },
   {
    "slug": "papua-new-guinea",
+   "isoA3": "PNG",
    "nameAr": "بابوا غينيا الجديدة",
    "nameEn": "Papua New Guinea",
    "region": "oceania",
@@ -3786,6 +3975,7 @@
   },
   {
    "slug": "vanuatu",
+   "isoA3": "VUT",
    "nameAr": "فانواتو",
    "nameEn": "Vanuatu",
    "region": "oceania",
@@ -3806,6 +3996,7 @@
   },
   {
    "slug": "kiribati",
+   "isoA3": "KIR",
    "nameAr": "كيريباتي",
    "nameEn": "Kiribati",
    "region": "oceania",
@@ -3826,6 +4017,7 @@
   },
   {
    "slug": "micronesia",
+   "isoA3": "FSM",
    "nameAr": "ميكرونيزيا",
    "nameEn": "Micronesia",
    "region": "oceania",
@@ -3846,6 +4038,7 @@
   },
   {
    "slug": "palau",
+   "isoA3": "PLW",
    "nameAr": "بالاو",
    "nameEn": "Palau",
    "region": "oceania",
@@ -3866,6 +4059,7 @@
   },
   {
    "slug": "samoa",
+   "isoA3": "WSM",
    "nameAr": "ساموا",
    "nameEn": "Samoa",
    "region": "oceania",
@@ -3886,6 +4080,7 @@
   },
   {
    "slug": "tuvalu",
+   "isoA3": "TUV",
    "nameAr": "توفالو",
    "nameEn": "Tuvalu",
    "region": "oceania",
@@ -3906,6 +4101,7 @@
   },
   {
    "slug": "tonga",
+   "isoA3": "TON",
    "nameAr": "تونغا",
    "nameEn": "Tonga",
    "region": "oceania",
@@ -3926,6 +4122,7 @@
   },
   {
    "slug": "solomon-islands",
+   "isoA3": "SLB",
    "nameAr": "جزر سليمان",
    "nameEn": "Solomon Islands",
    "region": "oceania",
@@ -3946,6 +4143,7 @@
   },
   {
    "slug": "marshall-islands",
+   "isoA3": "MHL",
    "nameAr": "جزر مارشال",
    "nameEn": "Marshall Islands",
    "region": "oceania",
@@ -3966,6 +4164,7 @@
   },
   {
    "slug": "nauru",
+   "isoA3": "NRU",
    "nameAr": "ناورو",
    "nameEn": "Nauru",
    "region": "oceania",

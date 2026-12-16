@@ -63,12 +63,16 @@ function resolveStoredRule(rule: StoredRule, today: string): CardFields {
   };
 }
 
+/** دولة في قائمة الرئيسية، مع رمزها الذي يربطها بشكلها في خريطة العالم. */
+export type ListedCountry = ExplorerCountry & { isoA3: string };
+
 /** كل الدول مع قاعدة دخول المواطن السعودي، مرتبة بالاسم العربي. */
-export async function getCountryList(): Promise<ExplorerCountry[]> {
+export async function getCountryList(): Promise<ListedCountry[]> {
   const today = todayInRiyadh();
   const countries = await db.country.findMany({
     select: {
       slug: true,
+      isoA3: true,
       nameAr: true,
       nameEn: true,
       region: true,
