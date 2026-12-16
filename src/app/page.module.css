@@ -82,17 +82,21 @@
   color: var(--brand);
 }
 
+/* لوح ضبابي خفيف يُبعد خطوط خريطة الخلفية عن الفقرة، مثل الشارة فوق العنوان.
+   القيم من tokens.css فتتبع الوضع الداكن تلقائياً. */
 .intro {
+  width: fit-content;
   max-width: 54ch;
   margin-block-end: 28px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface-200) 78%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: var(--muted);
   font-size: 19px;
   line-height: 1.75;
-  /* هالة بلون الخلفية تُبعد خطوط خريطة الخلفية عن الحروف الصغيرة، ولا تُرى خارج الخريطة. */
-  text-shadow:
-    0 0 4px var(--surface-100),
-    0 0 10px var(--surface-100),
-    0 0 18px var(--surface-100);
 }
 
 /* مبدّل مواطن أو مقيم. */
@@ -464,6 +468,8 @@
   }
 
   .intro {
+    width: 100%;
+    max-width: none;
     margin-block-end: 18px;
     font-size: 16px;
   }
