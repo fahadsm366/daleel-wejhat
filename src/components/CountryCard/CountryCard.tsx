@@ -23,12 +23,23 @@ export type CountryCardData = {
   verifiedAt: string;
 };
 
-export function CountryCard({ country }: { country: CountryCardData }) {
+/** ألوان رأس البطاقة للزينة فقط، ولا تحمل معنى؛ حالة الدخول في الشارة بكلمتها. */
+const TINTS = ["tintBrand", "tintAccent", "tintSun", "tintSky"] as const;
+
+/** لون ثابت لكل دولة في كل الصفحات، ما لم يُمرَّر ترتيب صريح. */
+function tintIndex(slug: string): number {
+  let sum = 0;
+  for (const ch of slug) sum += ch.charCodeAt(0);
+  return sum;
+}
+
+export function CountryCard({ country, tint }: { country: CountryCardData; tint?: number }) {
   const t = useTranslations("countryCard");
+  const tintClass = styles[TINTS[(tint ?? tintIndex(country.slug)) % TINTS.length]!];
 
   return (
-    <article className={styles.card}>
-      <div className={styles.names}>
+    <article className={`${styles.card} ${tintClass}`}>
+      <div className={styles.head}>
         <h3 className={styles.name}>
           <Link href={`/countries/${country.slug}`} className={styles.link}>
             {country.nameAr}
@@ -39,37 +50,40 @@ export function CountryCard({ country }: { country: CountryCardData }) {
         </span>
       </div>
 
-      <div className={styles.badges}>
-        {country.travelAdvisory && <TravelAdvisoryBadge />}
-        {country.entryType && <EntryTypeBadge type={country.entryType} />}
-        {country.needsVerification && <NeedsVerificationBadge />}
-      </div>
+      <div className={styles.body}>
+        <div className={styles.row}>
+          <div className={styles.badges}>
+            {country.travelAdvisory && <TravelAdvisoryBadge />}
+            {country.entryType && <EntryTypeBadge type={country.entryType} />}
+            {country.needsVerification && <NeedsVerificationBadge />}
+          </div>
+          {country.stay && <p className={styles.stay}>{t("stay", { stay: country.stay })}</p>}
+        </div>
 
-      {country.exemption && <ExemptionNotice exemption={country.exemption} entryType={country.entryType} />}
+        {country.exemption && <ExemptionNotice exemption={country.exemption} entryType={country.entryType} />}
 
-      {country.stay && <p>{t("stay", { stay: country.stay })}</p>}
-
-      <div className={styles.meta}>
-        <span>
-          {t.rich("source", {
-            source: country.sourceName,
-            data: (chunks) => (
-              <span dir="ltr" lang="en">
-                {chunks}
-              </span>
-            ),
-          })}
-        </span>
-        <span>
-          {t.rich("verifiedAt", {
-            date: country.verifiedAt,
-            data: (chunks) => (
-              <span dir="ltr" className={styles.data}>
-                {chunks}
-              </span>
-            ),
-          })}
-        </span>
+        <div className={styles.meta}>
+          <span>
+            {t.rich("source", {
+              source: country.sourceName,
+              data: (chunks) => (
+                <span dir="ltr" lang="en">
+                  {chunks}
+                </span>
+              ),
+            })}
+          </span>
+          <span>
+            {t.rich("verifiedAt", {
+              date: country.verifiedAt,
+              data: (chunks) => (
+                <span dir="ltr" className={styles.data}>
+                  {chunks}
+                </span>
+              ),
+            })}
+          </span>
+        </div>
       </div>
     </article>
   );

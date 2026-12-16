@@ -2,12 +2,12 @@
   flex-shrink: 0;
 }
 
-/* الدبوس بلون ink: كحلي في الفاتح كما في mark-color.svg، وفاتح في الداكن حتى لا يختفي. */
+/* الألوان كما في mark-color.svg: المسار فيروزي، الدبوس مرجاني، نقطة الانطلاق صفراء. */
 .color .path {
   stroke: var(--brand);
 }
 .color .pin {
-  fill: var(--ink);
+  fill: var(--accent);
 }
 
 .mono .path {
@@ -17,7 +17,7 @@
   fill: currentColor;
 }
 
-/* منارة المدرج ذهبية في كل النسخ. */
+/* نقطة الانطلاق صفراء في كل النسخ. */
 .origin {
-  fill: var(--accent);
+  fill: var(--sun);
 }

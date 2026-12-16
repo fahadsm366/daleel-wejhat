@@ -1,43 +1,501 @@
+/* ───── البطل ───── */
+
 .hero {
+  padding-block: 64px 56px;
+  overflow: hidden;
+}
+
+.heroInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.heroText {
+  flex: 999 1 520px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-4);
-  padding-block: var(--space-12) var(--space-6);
+}
+
+.dataBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--sun-tint);
+  color: var(--sun-ink);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.dataDot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--sun);
+  box-shadow: 0 0 0 1px var(--sun-ink);
 }
 
 .title {
-  font-size: 32px;
-  line-height: 40px;
-  font-weight: 700;
+  margin-block: 20px var(--space-4);
+  font-size: 60px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+}
+
+.titleAccent {
+  display: block;
   color: var(--brand);
 }
 
-@media (min-width: 768px) {
-  .title {
-    font-size: 48px;
-    line-height: 56px;
-  }
+.intro {
+  max-width: 54ch;
+  margin-block-end: 28px;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.75;
 }
 
-.intro {
-  max-width: 60ch;
+/* مبدّل مواطن أو مقيم. */
+.audience {
+  display: inline-flex;
+  gap: 4px;
+  margin-block-end: 14px;
+  padding: 5px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--line) 70%, var(--surface-100));
+}
+
+.audienceOption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) 18px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.audienceActive {
+  background: var(--surface-200);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+.audienceOption:disabled {
+  cursor: default;
+}
+
+.heroText > form {
+  width: 100%;
+}
+
+.popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+
+.popularLabel {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface-200);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chip:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* ───── الأختام والمسار (زينة) ───── */
+
+.stamps {
+  position: relative;
+  flex: 1 1 400px;
+  min-width: 0;
+  height: 440px;
+}
+
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.route path {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 3;
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+}
+
+.stamp {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  border: 3px dashed var(--stamp-ink);
+  background: var(--stamp-bg);
+  color: var(--stamp-ink);
+  text-align: center;
+}
+
+.stampName {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.stampText {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.stampBrand {
+  --stamp-bg: var(--brand-tint);
+  --stamp-ink: var(--brand);
+  top: 20px;
+  left: 40px;
+  width: 190px;
+  height: 190px;
+  border-radius: var(--radius-full);
+  transform: rotate(-10deg);
+}
+
+.stampAccent {
+  --stamp-bg: var(--accent-tint);
+  --stamp-ink: var(--accent-ink);
+  top: 150px;
+  right: 10px;
+  width: 165px;
+  height: 165px;
+  border-radius: var(--radius-full);
+  transform: rotate(8deg);
+}
+
+.stampSun {
+  --stamp-bg: var(--sun-tint);
+  --stamp-ink: var(--sun-ink);
+  bottom: 20px;
+  left: 110px;
+  width: 180px;
+  min-height: 120px;
+  border-radius: 22px;
+  transform: rotate(-4deg);
+}
+
+.sunDot {
+  position: absolute;
+  bottom: 40px;
+  left: 36px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: var(--sun);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--sun) 25%, transparent);
+}
+
+/* ───── بطاقات الأعداد ───── */
+
+.countsSection {
+  padding-block-end: 56px;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-block: 0;
+  list-style: none;
+}
+
+.countCard {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--count-ink) 22%, var(--count-bg));
+  border-radius: var(--radius-md);
+  background: var(--count-bg);
+}
+
+.count_visaFree {
+  --count-bg: var(--entry-free-bg);
+  --count-ink: var(--entry-free);
+}
+.count_gcc {
+  --count-bg: var(--brand-tint);
+  --count-ink: var(--brand);
+}
+.count_onArrival {
+  --count-bg: var(--sun-tint);
+  --count-ink: var(--sun-ink);
+}
+.count_electronic {
+  --count-bg: var(--entry-eta-bg);
+  --count-ink: var(--entry-eta);
+}
+.count_visaRequired {
+  --count-bg: var(--entry-visa-bg);
+  --count-ink: var(--entry-visa);
+}
+
+.countNumber {
+  color: var(--count-ink);
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.countLabel {
+  font-weight: 600;
+}
+
+/* ───── الأقسام ───── */
+
+.band {
+  padding-block: 56px;
+  background: var(--surface-200);
+  border-block: 1px solid var(--line);
 }
 
 .section {
+  padding-block: 64px 0;
+}
+
+.stack {
   display: grid;
   gap: var(--space-4);
-  padding-block-end: var(--space-12);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-end: 28px;
 }
 
 .h2 {
-  font-size: 22px;
-  line-height: 30px;
+  font-size: 34px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.sectionIntro {
+  margin-block-start: 4px;
+  color: var(--muted);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
   font-weight: 600;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-6);
+  gap: 18px;
+}
+
+/* ───── قبل أن تغادر المملكة ───── */
+
+.beforeLeave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-12);
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-tint);
+}
+
+.beforeLeaveText {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.beforeLeaveTitle {
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+.beforeLeaveMore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-4);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.checks {
+  flex: 2 1 420px;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-200);
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-block-start: 6px;
+  color: var(--accent-ink);
+}
+
+/* ───── الجوال ───── */
+
+@media (max-width: 820px) {
+  .stamps {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-block: 28px 24px;
+  }
+
+  .title {
+    margin-block-start: var(--space-4);
+    font-size: 34px;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .intro {
+    margin-block-end: 18px;
+    font-size: 16px;
+  }
+
+  .audience {
+    display: flex;
+    width: 100%;
+    padding: 4px;
+  }
+
+  .audienceOption {
+    flex: 1;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+
+  .countsSection {
+    padding-block-end: var(--space-6);
+  }
+
+  /* 2×2 كما في تصميم الجوال: بطاقة الخليج (5 دول معروفة) تُخفى لتبقى الشبكة متوازنة. */
+  .counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .count_gcc {
+    display: none;
+  }
+
+  .countCard {
+    padding: 14px;
+  }
+
+  .countNumber {
+    font-size: 28px;
+  }
+
+  .countLabel {
+    font-size: 14px;
+  }
+
+  .band {
+    padding-block: var(--space-6);
+  }
+
+  .section {
+    padding-block-start: var(--space-6);
+  }
+
+  .h2 {
+    font-size: 22px;
+  }
+
+  .sectionHead {
+    margin-block-end: 14px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .beforeLeave {
+    padding: var(--space-6) 20px;
+    border-radius: 22px;
+  }
+
+  .checks {
+    flex-basis: 100%;
+  }
 }

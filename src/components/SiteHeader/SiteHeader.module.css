@@ -1,22 +1,30 @@
-/* بأسلوب موقع الشركة: ثابتة أعلى الصفحة، سطح الصفحة نفسه شبه شفاف، وخط سفلي. */
+/* ثابتة أعلى الصفحة على السطح الأبيض مع خط سفلي. */
 .header {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding-block: var(--space-2);
-  background: color-mix(in srgb, var(--surface-100) 94%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--surface-200);
   border-block-end: 1px solid var(--line);
   color: var(--ink);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 76px;
 }
 
 .home {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 12px;
+  min-height: 44px;
   color: inherit;
   text-decoration: none;
+  border-radius: var(--radius-sm);
 }
 
 /* الاسم الإنجليزي يبدأ من بداية السطر العربي (يمين). */
@@ -28,7 +36,7 @@
 .name {
   font-family: var(--font-display);
   font-size: 20px;
-  line-height: 28px;
+  line-height: 26px;
   font-weight: 700;
 }
 
@@ -39,4 +47,129 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   align-self: flex-start;
+}
+
+/* ───── التنقل ───── */
+
+.navList {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) 14px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.navItem:hover {
+  background: var(--surface-100);
+}
+
+.navActive,
+a.navActive:hover {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.navSoon {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* الزر الداكن. «اطلب تأشيرتك» غير منفّذ بعد، فهو نص بوسم «قريباً» وليس رابطاً. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--brand-deep);
+  color: var(--on-brand-deep);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ctaSoon {
+  background: var(--sun);
+  color: var(--on-sun);
+}
+
+.desktopNav,
+.desktopCta {
+  display: none;
+}
+
+/* ───── قائمة الجوال ───── */
+
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-200);
+  color: var(--ink);
+  list-style: none;
+  cursor: pointer;
+}
+
+.menuButton::-webkit-details-marker {
+  display: none;
+}
+
+.menu[open] .menuButton {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.menuPanel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface-200);
+  border-block-end: 1px solid var(--line);
+  box-shadow: var(--shadow-raised);
+}
+
+.menuPanel .navList {
+  flex-direction: column;
+}
+
+.menuPanel .navItem {
+  width: 100%;
+  justify-content: space-between;
+}
+
+@media (min-width: 1100px) {
+  .desktopNav,
+  .desktopCta {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+  }
 }

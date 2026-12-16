@@ -1,23 +1,32 @@
-/* دليل الوجهات — design tokens. Source of truth: design/tokens.json
-   الهوية مأخوذة من هوية شركة فلاي أوفر كونتيننتس (foc.com.sa): سماء صباحية، كحلي الارتفاع العالي،
-   لون مسار الرحلة، ومنارة المدرج الذهبية للإشارة فقط. */
+/* دليل الوجهات — design tokens. Source of truth: design/tokens.json (مولَّد منه، لا تعدّله يدوياً).
+   الهوية الفاتحة (ديسمبر 2026): فيروزي أساسي، مرجاني وأصفر مشمس للزينة، وألوان حالة الدخول
+   مع خلفياتها الفاتحة. كلمة الحالة تُكتب دائماً بجانب اللون. */
 
 :root {
-  --brand: #1C6E8C;          /* لون مسار الرحلة */
-  --brand-deep: #12263A;     /* كحلي الارتفاع العالي: رأس وتذييل وأسطح كبيرة */
-  --on-brand: #FFFFFF;       /* النص فوق brand و accent */
-  --on-brand-deep: #FFFFFF;  /* النص فوق brand-deep (فاتح دائماً) */
-  --accent: #D9962B;         /* منارة المدرج: نقاط ومؤشرات فقط، ليس للنص */
-  --accent-ink: #8A5A12;     /* نص ذهبي على الخلفيات الفاتحة */
-  --surface-100: #EAF0F4;    /* أرضية الصفحة: سماء صباحية */
-  --surface-200: #FFFFFF;    /* البطاقات */
-  --ink: #12263A;
-  --muted: #4A5D70;
-  --line: #CFDAE3;
-  --entry-free: #2A7549;
-  --entry-eta: #2F6FA8;
-  --entry-visa: #A4432F;
-  --focus: #A86F12;
+  --brand: #0B7A75;
+  --brand-tint: #E3F5F3;
+  --brand-deep: #0F2235;
+  --on-brand: #FFFFFF;
+  --on-brand-deep: #FFFFFF;
+  --accent: #E8553A;
+  --accent-ink: #C4401F;
+  --accent-tint: #FFEDE7;
+  --sun: #FFC845;
+  --on-sun: #0F2235;
+  --sun-ink: #7A4F00;
+  --sun-tint: #FFF6DB;
+  --surface-100: #F6F9FC;
+  --surface-200: #FFFFFF;
+  --ink: #0F2235;
+  --muted: #516274;
+  --line: #DCE5EE;
+  --entry-free: #1F7A4A;
+  --entry-free-bg: #E4F4EA;
+  --entry-eta: #2563A8;
+  --entry-eta-bg: #E8F1FB;
+  --entry-visa: #B8322A;
+  --entry-visa-bg: #FCE9E7;
+  --focus: #C4401F;
 
   --font-display: "Alexandria", "IBM Plex Sans Arabic", Tahoma, sans-serif;
   --font-sans: "IBM Plex Sans Arabic", Tahoma, "Segoe UI", sans-serif;
@@ -28,47 +37,69 @@
   --space-6: 24px;
   --space-12: 48px;
 
-  --radius-sm: 6px;
-  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
   --radius-full: 9999px;
+
+  --shadow-card: 0 1px 2px rgba(15,34,53,.04), 0 8px 24px rgba(15,34,53,.06);
+  --shadow-raised: 0 12px 32px rgba(15,34,53,.12);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --brand: #5FB4D3;
+    --brand: #3FC1B8;
+    --brand-tint: #0F3330;
     --brand-deep: #081320;
-    --on-brand: #0C1B2A;
+    --on-brand: #0B1A26;
     --on-brand-deep: #FFFFFF;
-    --accent: #E9AE4A;
-    --accent-ink: #E9AE4A;
-    --surface-100: #0C1B2A;
-    --surface-200: #12263A;
-    --ink: #E6EEF4;
-    --muted: #A3B6C7;
-    --line: #24394E;
+    --accent: #FF8A6E;
+    --accent-ink: #FF8A6E;
+    --accent-tint: #3A1E17;
+    --sun: #FFD36B;
+    --on-sun: #0F2235;
+    --sun-ink: #FFD36B;
+    --sun-tint: #3A2F10;
+    --surface-100: #0B1622;
+    --surface-200: #122233;
+    --ink: #E8F0F6;
+    --muted: #A6B6C6;
+    --line: #22364A;
     --entry-free: #6FCB95;
+    --entry-free-bg: #12301F;
     --entry-eta: #86B9EA;
-    --entry-visa: #EE9682;
-    --focus: #E9AE4A;
+    --entry-eta-bg: #142A42;
+    --entry-visa: #F0918A;
+    --entry-visa-bg: #3A1A17;
+    --focus: #FFD36B;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --brand: #5FB4D3;
+  --brand: #3FC1B8;
+  --brand-tint: #0F3330;
   --brand-deep: #081320;
-  --on-brand: #0C1B2A;
+  --on-brand: #0B1A26;
   --on-brand-deep: #FFFFFF;
-  --accent: #E9AE4A;
-  --accent-ink: #E9AE4A;
-  --surface-100: #0C1B2A;
-  --surface-200: #12263A;
-  --ink: #E6EEF4;
-  --muted: #A3B6C7;
-  --line: #24394E;
+  --accent: #FF8A6E;
+  --accent-ink: #FF8A6E;
+  --accent-tint: #3A1E17;
+  --sun: #FFD36B;
+  --on-sun: #0F2235;
+  --sun-ink: #FFD36B;
+  --sun-tint: #3A2F10;
+  --surface-100: #0B1622;
+  --surface-200: #122233;
+  --ink: #E8F0F6;
+  --muted: #A6B6C6;
+  --line: #22364A;
   --entry-free: #6FCB95;
+  --entry-free-bg: #12301F;
   --entry-eta: #86B9EA;
-  --entry-visa: #EE9682;
-  --focus: #E9AE4A;
+  --entry-eta-bg: #142A42;
+  --entry-visa: #F0918A;
+  --entry-visa-bg: #3A1A17;
+  --focus: #FFD36B;
   color-scheme: dark;
 }
 

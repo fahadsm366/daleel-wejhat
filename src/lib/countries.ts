@@ -89,6 +89,7 @@ export async function getCountryList(): Promise<ExplorerCountry[]> {
 export type CountryDetail = CountryCardData & {
   region: Region;
   schengen: boolean;
+  arabCountry: boolean;
   notes: string | null;
   fees: string | null;
   vaccination: string | null;
@@ -109,6 +110,7 @@ export const getCountryDetail = cache(async (slug: string): Promise<CountryDetai
       nameEn: true,
       region: true,
       schengen: true,
+      arabCountry: true,
       travelAdvisory: true,
       entryRules: {
         where: SAUDI_RULE,
@@ -138,6 +140,40 @@ export const getCountryDetail = cache(async (slug: string): Promise<CountryDetai
     sourceUrl: rule.sourceUrl,
   };
 });
+
+/**
+ * دول أخرى من منطقة الدولة نفسها للشريط الجانبي في صفحتها: أبرز الوجهات أولاً ثم بالاسم العربي.
+ * الدول التي عليها تحذير سفر لا تُقترح، كما في القائمة الافتراضية (docs/spec.md القسم 4.1).
+ */
+export async function getRegionCountries(
+  region: Region,
+  excludeSlug: string,
+  limit: number,
+): Promise<CountryCardData[]> {
+  const today = todayInRiyadh();
+  const countries = await db.country.findMany({
+    where: { region, travelAdvisory: false, slug: { not: excludeSlug } },
+    select: {
+      slug: true,
+      nameAr: true,
+      nameEn: true,
+      travelAdvisory: true,
+      featuredOrder: true,
+      entryRules: { where: SAUDI_RULE, select: STORED_RULE_SELECT },
+    },
+  });
+
+  return countries
+    .flatMap(({ entryRules, featuredOrder, ...country }) => {
+      const rule = entryRules[0];
+      return rule ? [{ ...country, featuredOrder, ...resolveStoredRule(rule, today) }] : [];
+    })
+    .sort(
+      (a, b) =>
+        (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity) || a.nameAr.localeCompare(b.nameAr, "ar"),
+    )
+    .slice(0, limit);
+}
 
 /** روابط كل الدول التي لها صفحة، مع آخر تعديل على الدولة أو قاعدة دخولها، لخريطة الموقع وللتوليد الثابت. */
 export async function getCountryPages(): Promise<{ slug: string; lastModified: Date }[]> {

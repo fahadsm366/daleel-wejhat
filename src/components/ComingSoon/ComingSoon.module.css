@@ -1,0 +1,18 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px;
+  border-radius: var(--radius-full);
+  background: var(--sun-tint);
+  color: var(--sun-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* عنصر معطّل: يبقى مقروءاً بتباين كامل، ولا يوحي بأنه قابل للنقر. */
+.disabled {
+  cursor: default;
+}

@@ -5,7 +5,7 @@ import { Alexandria, IBM_Plex_Mono, IBM_Plex_Sans_Arabic } from "next/font/googl
 
 export const fontDisplay = Alexandria({
   subsets: ["arabic", "latin"],
-  weight: ["500", "700"],
+  weight: ["500", "700", "800"],
   display: "swap",
   variable: "--font-display",
   fallback: ["Tahoma", "sans-serif"],
